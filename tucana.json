@@ -9,7 +9,7 @@
    "oneui": "8.0",
    "android": "16",
    "parche": "2026-08-05",
-   "notas": "- Turkish as the first-boot language\n- Store identity: SM-S901B (Galaxy S22) - Galaxy Store updates compatible\n- Samsung account sign-in works (IMEI-repaired devices: slot 1 fallback when slot 0 is empty)\n- Gallery AI + T (text) mode works\n- APatch auto-installs on a clean /data install",
+   "notas": "- Turkish as the first-boot language\n- Store identity: SM-S901B (Galaxy S22) - Galaxy Store updates compatible\n- Samsung account sign-in works (IMEI-repaired devices: slot 1 fallback when slot 0 is empty)\n- Gallery AI + T (text) mode works\n- APatch auto-installs on a clean /data install\n- Stable enough for daily use",
    "tag": "XMF4XXXS1AZK9-G12",
    "estable": true,
    "deltas": [],
