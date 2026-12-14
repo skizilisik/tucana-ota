@@ -3,6 +3,12 @@
 Xiaomi Mi Note 10 (tucana) - One UI 8 (Android 16) port AI/feature build.
 
 Base ROM: chemusqui1's One UI 8 port (XMF4XXXS1AZK9).
+
+Device identity:
+- Base firmware / Samsung model: Galaxy A73 5G (SM-A736B, `a73xq`) - One UI 8.0
+- Store identity (`ro.product.*`, for AI-enabled Galaxy Store variants): SM-S901B (Galaxy S22, `r0sxxx`)
+- Hardware: Xiaomi Mi Note 10 (tucana) - Snapdragon 730G
+
 This repo stores only scripts and documentation - **no ROM binaries**.
 
 - `docs/ROM_CHANGES.md` - full change log (what was added/removed, known issues, TODO)
