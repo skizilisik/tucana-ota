@@ -1,0 +1,43 @@
+BUG REPORT: Samsung Account sign-in fails on OneUI 8 port (tucana)
+
+ROM: OneUI 8.0 port XMF4XXXS1AZK9 / build 202611161431
+Device: Xiaomi Mi Note 10 Pro (tucana), SM6150
+
+ISSUE
+Adding a Samsung account via Settings > Accounts > Add account > Samsung account
+fails with "işlem geçersiz" / "invalid operation". Fresh sign-in is impossible.
+(Signing in through Smart Switch account transfer works, so the account itself is fine.)
+
+LOGCAT EVIDENCE
+  SamsungAccount: [SourceFile:90] DeviceManager    deviceUniqueID:     null
+  SamsungAccount: [FailResponse(Volley)] parseFailErrorResult, error code : AUT_1084
+  SamsungAccount: [RequestClient(Volley)] makeFailResponse, statusCode : 400
+  SamsungAccount: [VerifyPasskeyAuthenticationRequest] onRequestFail : AUT_1084
+  SamsungAccount: [CredentialManagerUtil] passKeyAuthenticationRequest fail : java.lang.Throwable: AUT_1084
+
+ROOT CAUSE
+Samsung Account derives deviceUniqueID from TelephonyManager.getDeviceId(0)
+(primary slot). On this port, SIM slot 1 (phoneId 0) has IMEI = 0, so the call
+returns null -> server rejects with AUT_1084.
+
+Notes already verified:
+- SIM slot 2 (phoneId 1) is LOADED and has a valid IMEI.
+- Default SIM was switched to slot 2 (mDefaultPhoneId=1, subId=1,
+  multi_sim_data_call/voice_call/sms = 1).
+- Samsung Account STILL reads slot 0 -> deviceUniqueID remains null.
+  So it is hardcoded to slot 0, not using the default subscription.
+- Knox-dependent services are also missing/broken on this port
+  (Wallet, Samsung Pass, Secure Folder per your "What's broken" list).
+
+SUGGESTED FIX (for ROM developer)
+Make the port/framework return a valid device ID for the primary slot, or patch
+SamsungAccount so deviceUniqueID falls back to the valid IMEI from slot 1 when
+slot 0 is empty. Alternatively expose a device-unique-ID prop that
+SamsungAccount can read.
+
+Also relevant: the XDA thread already lists "Device and Strong integrity" as
+broken; we fixed that with Tricky Store/AlwaysStrong, but Samsung Account still
+requires a valid primary IMEI.
+
+CONTACT
+Reported by user selcukk98 (XDA).

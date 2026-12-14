@@ -1,0 +1,45 @@
+One UI 8 port (tucana) - SIFIRLAMA + ROM + FIX'LER (eRecovery)
+
+ONEM: Factory data reset / Format data, /data ve /sdcard (ici depolama) icerigini SILER.
+Zip'leri telefonun icine koyma! PC'de tut ve recovery'den ADB sideload ile ver.
+Zip'ler PC'de:
+  D:\MiNote10\OneUI8\oneui8-tucana-XMF4XXXS1AZK9-202611161431-complete.zip  (4.8 GB)
+  D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\OneUI8_ALL_IN_ONE_FLASH.zip (145 MB)
+
+ADIMLAR
+1) Telefonu kapat. USB ile PC'ye bagla.
+   Button: Power + Volume Up (veya eRecovery kurtarma tusu) ile recovery'ye gir.
+   Ekranda "Recovery / Xiaomi Mi Note 10 Pro (tucana)" menusu gelmeli.
+
+2) Factory data reset (sifirla) -> telefon sifresini sorar, onayla.
+   (Bu adim /data ve ic depolamayi temizler; eski root/modul/fix'ler gider.)
+
+3) Install update -> From USB / ADB sideload secenegini sec.
+   PC'den:
+     adb sideload D:\MiNote10\OneUI8\oneui8-tucana-XMF4XXXS1AZK9-202611161431-complete.zip
+   (4.8 GB, USB 2.0'da ~10-20 dk. Sideload bitene kadar dokunma.)
+
+4) Sideload bittikten sonra XDA talimatina gore TEKRAR
+   Factory data reset / Format data yap (dirty flash degilse mutlaka).
+
+5) Hala recovery'deyken fix zip'ini sideload et:
+     adb sideload D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\OneUI8_ALL_IN_ONE_FLASH.zip
+   Bu zip: APatch boot.img + APatch Manager + Zygisk Next + ih8SecureLock
+   + AlwaysStrong + SmartCapture patch + Integrity Checker + Mi Remote + ayarlari kurar.
+
+6) Reboot -> System.
+
+7) Ilk acilista APatch Manager'i ac -> superkey ile root'u geri getir.
+   Sonra ~25 sn bekle: service.d scripti APK'lari kurar ve ayarlari yazar.
+   Kontrol:
+     adb shell pm list packages | grep -E "smartcapture|integritycheck|remotecontroller"
+     adb shell settings get global restricted_device_performance
+     Play Integrity API Checker ile BASIC/DEVICE/STRONG
+     Enpara'da ekran goruntusu
+
+NOTLAR
+- Boot image: All-in-one zip'teki boot.img, su an telefonunda calisan patch'li boot ile AYNI dosya.
+  Yani ROM'un kendi boot'unu yenisiyle degistirse bile bizim zip geri yazar; uyumsuzluk yasamadik.
+- Sideload modunda ADB genelde yetki istemez; isterse telefonda onayla.
+- "Clean install / repair" (sunucudan indirme) kullanmana gerek yok; ROM'u PC'den veriyoruz.
+- TWRP KULLANMA. Portlayananin kendi eRecovery'si bu ROM icin dogru ve test edildi.

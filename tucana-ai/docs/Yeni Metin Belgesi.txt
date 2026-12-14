@@ -1,0 +1,25 @@
+https://www.youtube.com/watch?v=PP5uLw6iCW8
+
+
+https://t.me/MiNote10Official
+
+https://xdaforums.com/t/rom-stable-port-16-oneui-8-0-for-xiaomi-mi-note-10-tucana.4806448/
+
+root  Apatch ile yapılacak
+
+
+📌 Sonraki Adım: Dosyayı Flashla
+1️⃣ Dosyayı PC'ye al
+adb pull /storage/emulated/0/Download/apatch_patched_11282_0.13.9_ajcj.img
+2️⃣ Fastboot moduna gir
+Telefonu kapat → Güç + Ses Azalt basılı tut → "FASTBOOT" yazısı görünene kadar bekle.
+
+Veya telefon açıkken:
+
+adb reboot bootloader
+3️⃣ Flashla
+fastboot flash boot apatch_patched_11282_0.13.9_ajcj.img
+fastboot reboot
+4️⃣ Root kontrolü
+adb shell su -c id
+Çıktı uid=0(root) ise root aktif ✅

@@ -1,0 +1,201 @@
+adb sideload "D:\MiNote10\OneUI8\BootRoot_CustomRecovery_Flash.zip"
+
+
+fastboot flash recovery recovery-debug.img
+fastboot reboot recovery
+
+recovery ve rootlu boot.img yazdırma
+
+fastboot flash recovery "D:\MiNote10\OneUI8\recovery-debug.img"
+fastboot flash boot "D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\fix_files\boot.img"
+fastboot reboot recovery
+
+Rootlu boot.img yazdırma
+
+Fastboot modundaysan:
+
+fastboot flash boot "D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\fix_files\boot.img"
+Recovery'de normal ADB shell açıksa (sideload değil):
+
+adb push "D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\fix_files\boot.img" /sdcard/boot.img
+adb shell dd if=/sdcard/boot.img of=/dev/block/by-name/boot bs=1048576
+adb shell sync
+Sideload ekranındayken adb shell çalışmaz; ya fastboot komutunu kullan ya da recovery ana menüsüne dönüp ADB shell'i aç.
+
+
+
+
+
+Ekran yakalama fixi şunlardan oluşuyor:
+
+Patched SmartCapture APK kurulumu:
+D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\SmartCapture_patched_FINAL.apk
+(One UI 8 portunda kaybolan ekran görüntüsü önizleme / Düzenle / Paylaş akışını düzeltir.)
+SmartCapture AppOps izinleri: READ_MEDIA_IMAGES, READ_MEDIA_VIDEO vb. gerekli izinlerin allow verilmesi.
+
+# 1) SmartCapture AppOps izinleri
+adb shell appops set com.samsung.android.app.smartcapture MANAGE_EXTERNAL_STORAGE allow
+adb shell appops set com.samsung.android.app.smartcapture SYSTEM_ALERT_WINDOW allow
+
+# 2) SmartCapture'u yeniden başlat (değişiklik hemen etki etsin)
+adb shell am force-stop com.samsung.android.app.smartcapture
+
+
+Eğer hâlâ çıkmazsa, Android medya izinlerini de elle ver (bazı buildlerde gerekiyor):
+
+adb shell pm grant com.samsung.android.app.smartcapture android.permission.READ_MEDIA_IMAGES
+adb shell pm grant com.samsung.android.app.smartcapture android.permission.READ_MEDIA_VIDEO
+adb shell appops set com.samsung.android.app.smartcapture READ_MEDIA_IMAGES allow
+adb shell appops set com.samsung.android.app.smartcapture READ_MEDIA_VIDEO allow
+adb shell am force-stop com.samsung.android.app.smartcapture
+
+
+
+CUSTOM RECOVERY İLE ROM YÜKLEME + FİX KURULUM LOGU
+=================================================
+Tarih: 2026-12-01
+Cihaz: Xiaomi Mi Note 10 Pro (tucana), SM-A736B
+ADB seri: 1374ce0b
+Platform: Windows (PowerShell)
+
+ÖZET
+----
+- eRecovery kaldırılıp custom recovery (TWRP v3.12-20260727, recovery-debug.img) kalıcı yazıldı.
+- Custom recovery üzerinden ADB Sideload ile stok ROM kuruldu.
+- Aynı yöntemle OneUI8_FIX_RECOVERY.zip flaşlandı (patched boot + modüller + APK'lar + ayarlar).
+- Amaç: temiz kurulum + root + fixlerin tek akışta kurulması.
+
+KULLANILAN DOSYALAR
+-------------------
+- Custom recovery: D:\MiNote10\OneUI8\recovery-debug.img
+  SHA256: 8BDF22838B4791BCE5C9685FCC6B34FD2BABB92F0ED863D1639378C3E02D1F31
+- Stok ROM: D:\MiNote10\OneUI8\oneui8-tucana-XMF4XXXS1AZK9-202611161431-complete.zip
+  SHA256: faeb108703c1106a146707b88e2d85e6a8b03c4f5263703f42e386d12911f370
+- Fix zip: D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\OneUI8_FIX_RECOVERY.zip
+- Patched boot (fix zip içinde): apatch_patched_11282_0.13.9_ajcj.img / fix_files\boot.img
+  SHA256: 83A3157C4DFE2B519FD9DC8B166E91C04B0B90569DE5C845ACDDB6CCAB97F9AC
+- Stok ROM boot.img SHA256 (karşılaştırma): 57529EE7226F8C05532077E92C1C92F129BBDF1D74CE153F36B7DC5D3AD0D68B
+
+ÖN KONTROLLER
+------------
+# ADB cihaz bağlı mı
+C:\platform-tools\adb.exe devices -l
+
+# ROM içi boot ile patched boot hash karşılaştırması (PowerShell)
+$b='D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU'
+$rom='D:\MiNote10\OneUI8\oneui8-tucana-XMF4XXXS1AZK9-202611161431-complete.zip'
+$patched="$b\apatch_patched_11282_0.13.9_ajcj.img"
+$fixboot="$b\fix_files\boot.img"
+(Get-FileHash $patched -Algorithm SHA256).Hash
+(Get-FileHash $fixboot -Algorithm SHA256).Hash
+# ROM zip içinden boot.img hash:
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$a=[System.IO.Compression.ZipFile]::OpenRead($rom)
+$e=$a.GetEntry('boot.img'); $s=$e.Open(); $ms=[System.IO.MemoryStream]::new()
+$s.CopyTo($ms); $s.Dispose(); $a.Dispose()
+$sha=[System.Security.Cryptography.SHA256]::Create()
+($sha.ComputeHash($ms.ToArray()) | ForEach-Object { $_.ToString('X2') }) -join ''
+
+ADIM 1 — CUSTOM RECOVERY'Yİ KALICI YAZMA
+-----------------------------------------
+# Cihazı fastboot/bootloader moduna al
+C:\platform-tools\adb.exe -s 1374ce0b reboot bootloader
+
+# Fastboot'ta cihazı gör
+C:\platform-tools\fastboot.exe devices
+
+# Custom recovery'yi recovery partition'a yaz
+C:\platform-tools\fastboot.exe flash recovery D:\MiNote10\OneUI8\recovery-debug.img
+
+# Recovery moduna yeniden başlat
+C:\platform-tools\fastboot.exe reboot recovery
+
+# Recovery'de ADB görünüyor mu
+C:\platform-tools\adb.exe devices -l
+
+Not: Ekranda "Enable ADB" varsa aç. Cihaz recovery modunda "recovery" olarak görünür.
+
+ADIM 2 — WIPE / FACTORY RESET (KULLANICI ONAYI İLE)
+----------------------------------------------------
+Önemli: Wipe öncesi kullanıcıdan onay alındı.
+
+Recovery menüsünden elle yapıldı:
+- "Format data/factory reset" seçildi ve onaylandı.
+- "Format system partition" seçilmedi (ROM zip kendi formatlar/yazar).
+
+Amaç: temiz kurulum için data/cache/dalvik temizliği.
+
+ADIM 3 — ROM'U ADB SIDELOAD İLE KURMA
+--------------------------------------
+# Kullanıcı recovery'de: Apply update > Apply from ADB > sideload moduna girdi
+# Cihazın sideload modunda olduğunu doğrula
+C:\platform-tools\adb.exe devices -l
+# Beklenen: 1374ce0b   sideload ...
+
+# ROM'u gönder
+C:\platform-tools\adb.exe -s 1374ce0b sideload D:\MiNote10\OneUI8\oneui8-tucana-XMF4XXXS1AZK9-202611161431-complete.zip
+
+Gözlenen sonuç: transfer %47'ye kadar ilerledi, sonunda "Total xfer: 1.00x" döndü.
+Sideload bitince cihaz recovery menüsüne döndü.
+
+ADIM 4 — FİX ZIP'İNİ ADB SIDELOAD İLE KURMA
+--------------------------------------------
+# Kullanıcı tekrar: Apply update > Apply from ADB > sideload
+C:\platform-tools\adb.exe devices -l
+# Beklenen: sideload
+
+# Fix zip'i gönder
+C:\platform-tools\adb.exe -s 1374ce0b sideload D:\MiNote10\OneUI8\01_ROOTLU_BOOT_VE_EKRAN_GORUNTUSU\OneUI8_FIX_RECOVERY.zip
+
+Gözlenen sonuç: "Total xfer: 1.00x". Cihaz recovery menüsüne döndü.
+
+Fix zip içeriği (OneUI8_FIX_RECOVERY.zip):
+- /data/local/tmp/scfix/files içine dosyaları çıkarır
+- boot.img'yi boot/boot_a/boot_b partition'a dd ile yazar
+- /data/adb/service.d/99_oneui8_fix.sh oluşturur
+- İlk açılışta script şunları yapar:
+  - apd module install ZygiskNext.zip
+  - apd module install ih8SecureLock.zip
+  - apd module install AlwaysStrong.zip
+  - pm install -r APatchManager.apk
+  - pm install -r SmartCapture_patched_FINAL.apk
+  - pm install -r MiRemote.apk
+  - appops set com.samsung.android.app.smartcapture MANAGE_EXTERNAL_STORAGE allow
+  - appops set com.samsung.android.app.smartcapture SYSTEM_ALERT_WINDOW allow
+  - settings put global restricted_device_performance 0,0
+  - settings put global sem_enhanced_cpu_responsiveness 1
+  - settings put global port_rendimiento 1
+  - settings put secure navigation_mode 2
+  - Kendini siler: rm -f /data/adb/service.d/99_oneui8_fix.sh
+
+ADIM 5 — REBOOT
+----------------
+Recovery menüsünden: "Reboot system now" seçildi.
+
+İLK AÇILIŞ SONRASI BEKLENEN MANUEL ADIMLAR
+------------------------------------------
+1. Telefon açıldıktan sonra APatch Manager'ı aç.
+2. "Kur / Install" butonuna bas (root etkinleşsin).
+3. USB hata ayıklamaya izin ver penceresini onayla.
+4. (Gerekirse) Play Store'dan Integrity Checker kur ve doğrula.
+5. (Gerekirse) Keybox güncelle: D:\MiNote10\OneUI8\evokerrkey61.xml veya güncel keybox
+   /data/adb/tricky_store/keybox.xml üzerine yazılır, sonra reboot.
+
+HIZLI DOĞRULAMA KOMUTLARI (AÇILIŞTAN SONRA)
+-------------------------------------------
+C:\platform-tools\adb.exe devices -l
+C:\platform-tools\adb.exe -s 1374ce0b shell "su -c id"
+C:\platform-tools\adb.exe -s 1374ce0b shell "su -c 'apd module list'"
+C:\platform-tools\adb.exe -s 1374ce0b shell "pm list packages | grep -iE 'smartcapture|remotecontroller|apatch'"
+C:\platform-tools\adb.exe -s 1374ce0b shell "settings get global restricted_device_performance"
+C:\platform-tools\adb.exe -s 1374ce0b shell "settings get global sem_enhanced_cpu_responsiveness"
+
+ÖNEMLİ NOTLAR
+-------------
+- eRecovery (recovery-oneui-0.17.img) /data yazımlarını kalıcı tutmadığı için fix zip için uygun değil.
+  Bu akışta custom recovery (recovery-debug.img) kullanıldı.
+- ROM sideload'ında %47 civarında ilerleme göstergesi takılı gibi görünebilir; "Total xfer: 1.00x"
+  tamamlandığını gösterir.
+- Fix zip service.d scripti ilk açılışta çalışır ve kendini siler.
+- APatch root'un tam etkinleşmesi için ilk açılıştan sonra APatch Manager'da "Kur/Install" gerekir.
+- Factory reset IMEI'yi silmez; modem/efs/nv partition ROM zip'iyle yazılmaz.
