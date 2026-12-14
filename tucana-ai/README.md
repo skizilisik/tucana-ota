@@ -17,3 +17,8 @@ This repo stores only scripts and documentation - **no ROM binaries**.
 - `scripts/` - build pipeline (erofs repack, sdat conversion, zip rebuild, framework smali patches)
 
 Developer: skizilisik (selcukk@live.com)
+
+Credits:
+- Upstream OTA provider: chemusqui1 (github.com/chemusqui1/ota_provider) - base One UI 8 port for tucana.
+- Samsung One UI firmware/apps: proprietary, (c) Samsung Electronics (not redistributed here).
+- License: no license declared upstream; scripts/docs added in this fork are (c) skizilisik unless stated otherwise.

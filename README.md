@@ -19,6 +19,15 @@ OTA provider and build scripts for the **Tucana One UI 8 port** on the Xiaomi Mi
   - `docs/GUNLUK_*.md` - daily build journal (per-build results)
   - `scripts/` - build pipeline (EROFS repack, sdat conversion, zip rebuild, framework smali patches)
 
+## Credits & license
+
+- **OTA provider (upstream):** [chemusqui1/ota_provider](https://github.com/chemusqui1/ota_provider) - this repository is a fork of it.
+- **ROM port base:** chemusqui1's One UI 8 port (`XMF4XXXS1AZK9`) for the Xiaomi Mi Note 10.
+- **This build and maintenance:** skizilisik (selcukk@live.com).
+- **Samsung One UI firmware and applications** are proprietary, (c) Samsung Electronics. They are not redistributed in this repository.
+- **License:** the upstream repository declares no license, so this fork keeps the same status. The scripts and documentation added here are (c) skizilisik unless stated otherwise - please keep the attribution above if you reuse them.
+- **Open-source tools used:** erofs-utils, img2sdat, brotli, smali/baksmali, apktool, aapt2, Android SDK build-tools - each under its own license.
+
 ## Notes
 
 - This repo stores only scripts, documentation and OTA metadata - **no ROM binaries**.
