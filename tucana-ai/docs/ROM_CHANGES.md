@@ -59,7 +59,7 @@ Bizim surum: XMF4XXXS1AZK9-AI1 (skizilisik)
 | Samsung Account girisi (AUT_1084) | ✅ COZULDU (G9) - no-arg `getDeviceId()` slot 0 icin "0" donuyordu; onbellek gecerli IMEI ile dolduruldu, giris basarili. Kalici yama: framework `IMEI_KS_FALLBACK2` |
 | Smart Switch | ROM'a gomuldu, test edilmedi |
 | SIM2 varsayilan scripti | SIM takilinca test edilecek |
-| APatch Manager kimlik dogrulama | Boot kpimg d09 + superkey'ler gomuldu ve yazildi; yonetici HALA "kurulmadi" diyor. `/data/adb` acilista bosaliyor (nedeni arastiriliyor; apd CLI elle calisiyor, root/su calisiyor) |
+| APatch Manager kimlik dogrulama | ✅ COZULDU (G10) - temiz kurulumda /system/etc/init/apm-install.rc servisi APK'yi /data'ya kurar; APatch normal calisiyor |
 | Galaxy Store PhotoEditor guncellemesi | A73 varyanti (372103000) AI'siz + genedit'te NPE cokusu; S22 varyanti (372103100) kuruldu, AI calisiyor. G9 sistem imajina gomuldu; lib'ler G9d'de ekleniyor |
 
 ## 5) DOGRULANAN TESTLER
