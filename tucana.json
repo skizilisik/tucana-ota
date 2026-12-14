@@ -3,35 +3,35 @@
  "formato": 1,
  "versiones": [
   {
-   "version": "XMF4XXXS1AZK9-G12",
+   "version": "XMF4XXXS1AZK9-G14",
    "build": "202612141204",
-   "fecha": 1797239040,
+   "fecha": 1797248400,
    "oneui": "8.0",
    "android": "16",
    "parche": "2026-08-05",
-   "notas": "- Turkish as the first-boot language\n- Store identity: SM-S901B (Galaxy S22) - Galaxy Store updates compatible\n- Samsung account sign-in works (IMEI-repaired devices: slot 1 fallback when slot 0 is empty)\n- Gallery AI + T (text) mode works\n- APatch auto-installs on a clean /data install\n- Stable enough for daily use",
-   "tag": "XMF4XXXS1AZK9-G12",
+   "notas": "Tucana One UI 8 AI build - G14 (2026-12-14)\n\n- English as the default language (Turkish is still selectable during setup)\n- Bloat removed: Facebook stub, Samsung Tips\n- APatch installer now skips when already installed\n- OTA updater now points to this repository\n- Store identity: SM-S901B (Galaxy S22) - Galaxy Store updates compatible\n- Samsung account sign-in works (IMEI-repaired devices: slot 1 fallback when slot 0 is empty)\n- Gallery AI + T (text) mode works\n- Stable enough for daily use",
+   "tag": "XMF4XXXS1AZK9-G14",
    "estable": true,
    "deltas": [],
    "completa": {
-    "archivo": "oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip",
-    "tam": 5692472277,
-    "sha256": "098ff48cb1f105ff2294fc9b4ded79da8985c3c9ad82c77235c1e43286c7df95",
+    "archivo": "oneui8-tucana-AI-XMF4XXXS1AZK9-20261214-1418.zip",
+    "tam": 5686387824,
+    "sha256": "338f5238a883535032e7cf7c9c885c2fe7f73d038642672870f986e9e559ab44",
     "partes": [
      {
-      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G12/oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip.00.part",
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G14/oneui8-tucana-AI-XMF4XXXS1AZK9-20261214-1418.zip.00.part",
       "tam": 2000000000,
-      "sha256": "491a5e5b705ee6d4ac96fbbb9f67777661d05a9bcedb15bf1a0dcd09d7157c6b"
+      "sha256": "f2967c754d9360cfedeef7cba77b482d37f3f3f41251362ec25b2f47a8860e73"
      },
      {
-      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G12/oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip.01.part",
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G14/oneui8-tucana-AI-XMF4XXXS1AZK9-20261214-1418.zip.01.part",
       "tam": 2000000000,
-      "sha256": "bc928e4109e5f247c9f32b38e52911818e2ab68e61383d0c9e5a16e1249e4aa6"
+      "sha256": "8acdc0fcbad19dabd2e187bfa4298dcc6e4a26d82ef2a4e69a1bf70103392897"
      },
      {
-      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G12/oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip.02.part",
-      "tam": 1692472277,
-      "sha256": "fc93cf165e3a196f7808818cdb3ecbc43cf0b9300f2bcf889eb278f8b6bf413d"
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G14/oneui8-tucana-AI-XMF4XXXS1AZK9-20261214-1418.zip.02.part",
+      "tam": 1686387824,
+      "sha256": "d457e14d33c5cb327508343b6dcf1b70fdfe99971c4c25a4e23d8de8f8933f9a"
      }
     ]
    }
