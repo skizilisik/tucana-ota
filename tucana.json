@@ -3,6 +3,40 @@
  "formato": 1,
  "versiones": [
   {
+   "version": "XMF4XXXS1AZK9-G12",
+   "build": "202612141204",
+   "fecha": 1797239040,
+   "oneui": "8.0",
+   "android": "16",
+   "parche": "2026-08-05",
+   "notas": "- Turkish as the first-boot language\n- Store identity: SM-S901B (Galaxy S22) - Galaxy Store updates compatible\n- Samsung account sign-in works (IMEI-repaired devices: slot 1 fallback when slot 0 is empty)\n- Gallery AI + T (text) mode works\n- APatch auto-installs on a clean /data install",
+   "tag": "XMF4XXXS1AZK9-G12",
+   "estable": true,
+   "deltas": [],
+   "completa": {
+    "archivo": "oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip",
+    "tam": 5692472277,
+    "sha256": "098ff48cb1f105ff2294fc9b4ded79da8985c3c9ad82c77235c1e43286c7df95",
+    "partes": [
+     {
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G12/oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip.00.part",
+      "tam": 2000000000,
+      "sha256": "491a5e5b705ee6d4ac96fbbb9f67777661d05a9bcedb15bf1a0dcd09d7157c6b"
+     },
+     {
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G12/oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip.01.part",
+      "tam": 2000000000,
+      "sha256": "bc928e4109e5f247c9f32b38e52911818e2ab68e61383d0c9e5a16e1249e4aa6"
+     },
+     {
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G12/oneui8-tucana-AI-XMF4XXXS1AZK9-G12-20261214.zip.02.part",
+      "tam": 1692472277,
+      "sha256": "fc93cf165e3a196f7808818cdb3ecbc43cf0b9300f2bcf889eb278f8b6bf413d"
+     }
+    ]
+   }
+  },
+  {
    "version": "XMF4XXXS1AZK9",
    "build": "202611161431",
    "fecha": 1794840256,
@@ -77,5 +111,5 @@
    }
   }
  ],
- "ultima": "202611161431"
+ "ultima": "202612141204"
 }
