@@ -37,8 +37,6 @@ Developer: skizilisik (selcukk@live.com)
 
 ## Screenshots
 
-| Settings | | |
-|---|---|---|
-| ![Settings 1](screenshots/settings-1.jpg) | ![Settings 2](screenshots/settings-2.jpg) | ![Settings 3](screenshots/settings-3.jpg) |
-
-![Home screen](screenshots/home.jpg)
+| | | | |
+|---|---|---|---|
+| <img src="screenshots/settings-1.jpg" width="200"> | <img src="screenshots/settings-2.jpg" width="200"> | <img src="screenshots/settings-3.jpg" width="200"> | <img src="screenshots/home.jpg" width="200"> |
