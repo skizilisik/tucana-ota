@@ -1,5 +1,8 @@
 # Installation
 
+> **Prerequisite:** be on the latest MIUI firmware for your device before flashing.
+> Flashing this ROM on top of a very old MIUI (e.g. Android 10) causes a bootloop.
+
 ## 1) Download
 From the [Releases](../../releases) page, download **all parts** of the latest release
 (e.g. `.00.part`, `.01.part`, `.02.part`) into the same folder.
