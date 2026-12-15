@@ -8,7 +8,6 @@ Recovery partition: `/dev/block/by-name/recovery` (128 MB).
 |---|---|---|
 | `recovery-oneui-0.17.img` | One UI-style recovery with **eRecovery** (known good, currently installed on the test device) | `8BDF22838B4791BCE5C9685FCC6B34FD2BABB92F0ED863D1639378C3E02D1F31` |
 | `recovery-debug.img` | TWRP-based debug recovery with full ADB / sideload | `F5E4679385A5D12B...` |
-| `recovery-oneui-0.17-oururl.img` | **DO NOT FLASH** - patched OTA URL version that does not boot | `7C1920214DEC15B4...` |
 
 ## Flash a recovery (fastboot)
 
@@ -55,6 +54,7 @@ Get-FileHash recovery_backup.img -Algorithm SHA256
 
 ## Notes
 
+- An older patched eRecovery with a hardcoded OTA URL does **not** boot - use `recovery-oneui-0.17.img` instead.
 - Factory reset does **not** erase the IMEI: the ROM zip does not touch modem/efs/nv partitions.
 - If the phone is on stock MIUI recovery, flash one of the images above with fastboot first.
 - The fix package (`OneUI8_FIX_RECOVERY.zip`) installs the APatch-patched boot, modules and companion APKs
