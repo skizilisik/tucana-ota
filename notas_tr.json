@@ -1,0 +1,6 @@
+{
+ "versions": {
+  "202612151115": "G15: SystemUI kararlılığı (S22 kimliği korundu), Samsung hesabında ilk denemede giriş, kurulum sonrası tek klavye dili, özel duvar kağıtları, OTA sürüm senkronu.",
+  "202611161431": "Temel sürüm: One UI 8 portu. Diyalog blur, UDFPS ikonu ve Dolby Atmos düzeltmeleri; özel updater ve recovery; eRecovery ile temiz kurulum desteği."
+ }
+}
