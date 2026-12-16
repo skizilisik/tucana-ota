@@ -1,0 +1,14 @@
+{
+ "addons": [
+  {
+   "id": "dtbo-charge",
+   "name": "Charging fix (dtbo)",
+   "desc": "Raises the battery charge current limit (mi,fcc-batt-unverify-ua 2A -> 4.5A). Reboot required.",
+   "version": "G15-4.5A",
+   "target": "dtbo",
+   "size": 33554432,
+   "sha256": "C8CCF11B3D2C81FF19A342C8B709266BDEB14A39052AE1951B6619A1AB47B96E",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_test.img"
+  }
+ ]
+}
