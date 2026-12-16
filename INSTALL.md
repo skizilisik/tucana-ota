@@ -3,15 +3,22 @@
 > **Prerequisite:** be on the latest MIUI firmware for your device before flashing.
 > Flashing this ROM on top of a very old MIUI (e.g. Android 10) causes a bootloop.
 
+## Quick start (3 steps)
+
+1. Download **all parts** of the latest release into one folder.
+2. **Join** them into one zip and verify it.
+3. Flash from **recovery** (USB OTG is the easiest way).
+
 ## 1) Download
-From the [Releases](../../releases) page, download **all parts** of the latest release
-(e.g. `.00.part`, `.01.part`, `.02.part`) into the same folder.
+
+From the [Releases](../../releases) page download **every part** (`.00.part`, `.01.part`, `.02.part`, ...)
+into the same folder, e.g. `C:\tucana`.
 
 ## 2) Join the parts
 
 **Windows (PowerShell):**
 ```powershell
-$dir = 'C:\path\to\parts'; $out = Join-Path $dir 'rom.zip'
+$dir = 'C:\tucana'; $out = Join-Path $dir 'rom.zip'
 $dst = [IO.File]::Create($out)
 Get-ChildItem $dir -Filter '*.part' | Sort-Object Name | ForEach-Object {
   $src = [IO.File]::OpenRead($_.FullName); $src.CopyTo($dst); $src.Close()
@@ -25,22 +32,38 @@ cat $(ls *.part | sort) > rom.zip
 ```
 
 ## 3) Verify (recommended)
-The zip size and sha256 are listed in the release notes.
+
+The sha256 is in the release notes and in `tucana.json` (`completa.sha256`).
+
 ```powershell
 Get-FileHash rom.zip -Algorithm SHA256
 ```
 
 ## 4) Flash
-- Boot the phone into TWRP / custom recovery.
-- Open **Install / Apply update**.
-- Select the zip, **or** sideload from your PC:
-  - TWRP: `Advanced -> ADB Sideload -> Swipe`
-  - PC: `adb sideload rom.zip`
-- When it finishes: **Reboot -> System**.
 
-First boot may take 2-5 minutes.
+You need a custom recovery: **eRecovery** (included in the ROM) or a TWRP-based recovery.
+
+**A) USB OTG (easiest)**
+1. Copy `rom.zip` to a USB drive (exFAT or FAT32 if it fits).
+2. Boot to recovery.
+3. `Apply update` -> choose the file from the USB drive.
+
+**B) adb sideload**
+1. Boot to recovery -> `Apply update` -> `Apply from ADB`.
+2. On the PC:
+```powershell
+adb devices          # should show: <serial> sideload
+adb sideload rom.zip
+```
+Progress may look stuck around 47%; it is done when `Total xfer: 1.00x` appears.
+
+3. When it finishes: **Reboot -> System**. First boot may take 2-5 minutes.
 
 ## Notes
+
 - The package includes an APatch-patched `boot.img` - no separate root flash is needed.
 - Custom recovery may be overwritten after installing; re-flash it with fastboot if needed.
 - `/data` is kept. For a clean install, do a factory reset first.
+- Recovery can read the USB drive but not the internal storage while `/data` is encrypted -
+  keep the zip on USB or sideload it.
+- Never flash `recovery` in the same fastbootd session as `system` - reboot in between.
