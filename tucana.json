@@ -3,6 +3,40 @@
  "formato": 1,
  "versiones": [
   {
+   "version": "XMF4XXXS1AZK9-G16",
+   "build": "202612160831",
+   "fecha": 1797401218,
+   "oneui": "8.0",
+   "android": "16",
+   "parche": "2026-08-05",
+   "notas": "G16: Tucana OTA app included, charging fix (dtbo 2A -> 4.5A) included, automatic version stamping, G15 fixes.",
+   "tag": "XMF4XXXS1AZK9-G16",
+   "estable": true,
+   "deltas": [],
+   "completa": {
+    "archivo": "OneUI8-tucana-AI-XMF4XXXS1AZK9-G16-20261216-0852.zip",
+    "tam": 5671825365,
+    "sha256": "86debbd0762ab5187a7e7d5a5397a476d7bf3d65c70e0c08f4d7e1c7c6f050b1",
+    "partes": [
+     {
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/OneUI8-tucana-AI-XMF4XXXS1AZK9-G16-20261216-0852.zip.00.part",
+      "tam": 2000000000,
+      "sha256": "9665b7552701863932fb90ba5b793a8ff1fa260d47603a47722d43d957900685"
+     },
+     {
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/OneUI8-tucana-AI-XMF4XXXS1AZK9-G16-20261216-0852.zip.01.part",
+      "tam": 2000000000,
+      "sha256": "77b8fa14a51add33c74f533ab18c672ed56fd29342e488bccf6ca04b4f8790fd"
+     },
+     {
+      "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/OneUI8-tucana-AI-XMF4XXXS1AZK9-G16-20261216-0852.zip.02.part",
+      "tam": 1671825365,
+      "sha256": "372b756c7a4bc351755ceafa18f5f4779a0776e933230f804d78f3e19115dba7"
+     }
+    ]
+   }
+  },
+  {
    "version": "XMF4XXXS1AZK9-G15",
    "build": "202612151115",
    "fecha": 1797327615,
@@ -111,5 +145,5 @@
    }
   }
  ],
- "ultima": "202612151115"
+ "ultima": "202612160831"
 }
