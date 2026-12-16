@@ -16,6 +16,20 @@ into the same folder, e.g. `C:\tucana`.
 
 ## 2) Join the parts
 
+**Ready-to-use script (recommended):** download [join_parts.ps1](join_parts.ps1) (Windows) or
+[join_parts.sh](join_parts.sh) (Linux/macOS) into the folder with the parts and run:
+
+```powershell
+.\join_parts.ps1 -dir C:\tucana -sha <sha256-from-release-notes>
+```
+```bash
+./join_parts.sh /path/to/parts rom.zip <sha256-from-release-notes>
+```
+
+It joins the parts and verifies the sha256 for you.
+
+**Manual alternative:**
+
 **Windows (PowerShell):**
 ```powershell
 $dir = 'C:\tucana'; $out = Join-Path $dir 'rom.zip'
