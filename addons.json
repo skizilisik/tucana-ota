@@ -6,11 +6,20 @@
    "name_tr": "Şarj düzeltmesi (dtbo)",
    "desc": "Raises the battery charge current limit (mi,fcc-batt-unverify-ua 2A -> 4.5A). Reboot required.",
    "desc_tr": "Pil şarj akım sınırını yükseltir (mi,fcc-batt-unverify-ua 2A -> 4,5A). Yeniden başlatma gerekir.",
-   "version": "G15-4.5A",
+   "version": "4.5A",
+   "version_tr": "4,5A",
    "target": "dtbo",
    "size": 33554432,
    "sha256": "C8CCF11B3D2C81FF19A342C8B709266BDEB14A39052AE1951B6619A1AB47B96E",
-   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_test.img"
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_test.img",
+   "revert": {
+    "id": "dtbo-orig",
+    "version": "Stock 2A",
+    "version_tr": "Orijinal 2A",
+    "size": 33554432,
+    "sha256": "7089EC2F6E399E15C6D96AC87D760BB561FE650F2C8983162F4D5F223ACB94A3",
+    "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_orig.img"
+   }
   }
  ]
 }
