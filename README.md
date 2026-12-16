@@ -35,6 +35,28 @@ OTA provider and build scripts for the **Tucana One UI 8 port** on the Xiaomi Mi
 
 Developer: skizilisik (selcukk@live.com)
 
+## Tucana OTA app
+
+`tucana-ota.apk` is available as a release asset. On-device updater:
+
+- Reads `tucana.json` from `ro.port.ota.url` and shows when a new ROM build is available, with its notes.
+- Downloads the release parts, verifies every part's sha256 and the final zip; the download can be cancelled.
+- Lists the fixes from `addons.json` (e.g. the charging `dtbo` fix) with description, installed status and Apply / Revert.
+- Turkish / English UI, following the phone language.
+- Root (APatch) is required to apply fixes and write partitions; checking and downloading updates work without root.
+- A full ROM package (5.7 GB) cannot be installed automatically from the app: recovery `/cache` is only 384 MB and `/data` is encrypted. The app points you to eRecovery or `adb sideload`.
+
+### Publishing a fix
+
+Add an entry to `addons.json` (with optional `_tr` translations and a `revert` object):
+
+```json
+{ "id": "dtbo-charge", "name": "...", "desc": "...", "target": "dtbo",
+  "size": 33554432, "sha256": "...", "url": "https://.../dtbo.img" }
+```
+
+The app shows it on the next launch - no app rebuild needed.
+
 ## Screenshots
 
 | | | | |
