@@ -1,9 +1,9 @@
 {
  "app": {
-  "versionCode": 25,
-  "version": "3.4",
-  "size": 33579,
-  "sha256": "580822ed4abc1d7e12fa65bd6b9fb443f039f0f7968535a2152b14733f04833c",
+  "versionCode": 27,
+  "version": "3.6",
+  "size": 37675,
+  "sha256": "db771125c093e4155ce41d3dc6f7101389af280f7cbfea1b760faedc3263d7c7",
   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/tucana-ota.apk"
  },
  "addons": [
