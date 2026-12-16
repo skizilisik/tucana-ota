@@ -3,7 +3,9 @@
   {
    "id": "dtbo-charge",
    "name": "Charging fix (dtbo)",
+   "name_tr": "Şarj düzeltmesi (dtbo)",
    "desc": "Raises the battery charge current limit (mi,fcc-batt-unverify-ua 2A -> 4.5A). Reboot required.",
+   "desc_tr": "Pil şarj akım sınırını yükseltir (mi,fcc-batt-unverify-ua 2A -> 4,5A). Yeniden başlatma gerekir.",
    "version": "G15-4.5A",
    "target": "dtbo",
    "size": 33554432,
