@@ -20,6 +20,19 @@
     "sha256": "7089EC2F6E399E15C6D96AC87D760BB561FE650F2C8983162F4D5F223ACB94A3",
     "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_orig.img"
    }
+  },
+  {
+   "id": "test-noop",
+   "name": "Test fix (no-op)",
+   "name_tr": "Test düzeltmesi (etkisiz)",
+   "desc": "Test entry only - writes the same dtbo content back. Safe.",
+   "desc_tr": "Sadece test kaydı - aynı dtbo içeriğini geri yazar. Zararsız.",
+   "version": "test",
+   "version_tr": "test",
+   "target": "dtbo",
+   "size": 33554432,
+   "sha256": "C8CCF11B3D2C81FF19A342C8B709266BDEB14A39052AE1951B6619A1AB47B96E",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_test.img"
   }
  ]
 }
