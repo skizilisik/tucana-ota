@@ -1,4 +1,11 @@
 {
+ "app": {
+  "versionCode": 3,
+  "version": "1.2",
+  "size": 29484,
+  "sha256": "8FEB0FC1E5F1D7A2D3E1F033E415DE67EBDB73DFEEFF50483BAD93F95E15D3C9",
+  "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/tucana-ota.apk"
+ },
  "addons": [
   {
    "id": "dtbo-charge",
