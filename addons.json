@@ -1,9 +1,9 @@
 {
  "app": {
-  "versionCode": 38,
-  "version": "4.7",
-  "size": 41770,
-  "sha256": "f667911c4c8409a31bdaec2d94f89bd42dcbeab4254a79c51fd8ee5f25243de8",
+  "versionCode": 39,
+  "version": "4.8",
+  "size": 41771,
+  "sha256": "f2cec5f4363628d4de13d7d442a2d3cefa3625b9c17abd3feae119cf8b161880",
   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/tucana-ota.apk"
  },
  "addons": [
@@ -17,14 +17,14 @@
    "version_tr": "4,5A",
    "target": "dtbo",
    "size": 33554432,
-   "sha256": "C8CCF11B3D2C81FF19A342C8B709266BDEB14A39052AE1951B6619A1AB47B96E",
+   "sha256": "c8ccf11b3d2c81ff19a342c8b709266bdeb14a39052ae1951b6619a1ab47b96e",
    "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_test.img",
    "revert": {
     "id": "dtbo-orig",
     "version": "Stock 2A",
     "version_tr": "Orijinal 2A",
     "size": 33554432,
-    "sha256": "7089EC2F6E399E15C6D96AC87D760BB561FE650F2C8983162F4D5F223ACB94A3",
+    "sha256": "7089ec2f6e399e15c6d96ac87d760bb561fe650f2c8983162f4d5f223acb94a3",
     "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_orig.img"
    }
   },
@@ -34,12 +34,39 @@
    "name_tr": "Şarj koruması",
    "desc": "Stops charging at 100% (prevents the repeated full notification and constant trickle charge). Installs as an APatch module - reboot required.",
    "desc_tr": "Pil %100'de şarjı keser (tekrarlayan dolu bildirimini ve sürekli damla şarjı önler). APatch modülü olarak kurulur - yeniden başlatma gerekir.",
-   "version": "1.0",
+   "version": "1.1",
    "type": "module",
    "target": "module",
-   "size": 1121,
-   "sha256": "54b9816cf5a48176228f1b12e158c734c9c6d4356026812abb4f90b10165a057",
+   "size": 1077,
+   "sha256": "288d0cff64581294e4361b5236a595c70fb423a8223b9757e0c3567525e09c4b",
    "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/tucana-charge-stop.zip"
+  },
+  {
+   "id": "apatch-manager",
+   "name": "APatch Manager 11307",
+   "name_tr": "APatch Manager 11307",
+   "desc": "Updates the APatch manager app to 11307 (official APatch release).",
+   "desc_tr": "APatch yönetici uygulamasını 11307'ye günceller (resmi APatch sürümü).",
+   "version": "11307",
+   "type": "apk",
+   "pkg": "me.bmax.apatch",
+   "versionCode": 11307,
+   "target": "apk",
+   "size": 7415690,
+   "sha256": "ebe74d0c404d438bae4a3195708463ec70e9e4e54450b51a991cc9e735e57be5",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/APatchManager_11307.apk"
+  },
+  {
+   "id": "boot-kp014",
+   "name": "KernelPatch 0.14.0 (boot)",
+   "name_tr": "KernelPatch 0.14.0 (boot)",
+   "desc": "Writes a pre-patched boot image (KernelPatch 0.14.0). Reboot required. Do not interrupt - a failed boot write can prevent booting (recover with fastboot).",
+   "desc_tr": "Önceden yamalanmış boot imajını yazar (KernelPatch 0.14.0). Yeniden başlatma gerekir. Kesintiye uğratma - başarısız yazma açılışı engelleyebilir (fastboot ile kurtarılır).",
+   "version": "0.14.0",
+   "target": "boot",
+   "size": 134217728,
+   "sha256": "0bed485ad6afb25b915b67c15f265e303526e4eaa2e2c4adfd7d3427698008d1",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/boot_kernelpatch_0140.img"
   }
  ]
 }
