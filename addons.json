@@ -1,9 +1,9 @@
 {
  "app": {
-  "versionCode": 37,
-  "version": "4.6",
+  "versionCode": 38,
+  "version": "4.7",
   "size": 41770,
-  "sha256": "158a7c2e33b840a4838e555b03d71ad05bf6d312d83d576e4a9e7a81a764f4d6",
+  "sha256": "f667911c4c8409a31bdaec2d94f89bd42dcbeab4254a79c51fd8ee5f25243de8",
   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/tucana-ota.apk"
  },
  "addons": [
@@ -27,6 +27,19 @@
     "sha256": "7089EC2F6E399E15C6D96AC87D760BB561FE650F2C8983162F4D5F223ACB94A3",
     "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G15/dtbo_orig.img"
    }
+  },
+  {
+   "id": "tucana_charge_stop",
+   "name": "Charging protection",
+   "name_tr": "Şarj koruması",
+   "desc": "Stops charging at 100% (prevents the repeated full notification and constant trickle charge). Installs as an APatch module - reboot required.",
+   "desc_tr": "Pil %100'de şarjı keser (tekrarlayan dolu bildirimini ve sürekli damla şarjı önler). APatch modülü olarak kurulur - yeniden başlatma gerekir.",
+   "version": "1.0",
+   "type": "module",
+   "target": "module",
+   "size": 1121,
+   "sha256": "54b9816cf5a48176228f1b12e158c734c9c6d4356026812abb4f90b10165a057",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/tucana-charge-stop.zip"
   }
  ]
 }
