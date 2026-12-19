@@ -76,7 +76,11 @@ Progress may look stuck around 47%; it is done when `Total xfer: 1.00x` appears.
 ## Notes
 
 - The package includes an APatch-patched `boot.img` - no separate root flash is needed.
-- Custom recovery may be overwritten after installing; re-flash it with fastboot if needed.
+- The ROM zip writes the matching recovery itself, so a ROM update refreshes your recovery automatically.
+  Flash a recovery manually only on a fresh setup or if it got lost:
+  `fastboot flash recovery recovery-oneui-0.17.img` (bootloader fastboot, then Power + Volume Up to enter it).
+- The OTA app checks for and downloads new builds over WiFi (resumable, sha256-verified) -
+  installing is still done from recovery or USB.
 - `/data` is kept. For a clean install, do a factory reset first.
 - Recovery can read the USB drive but not the internal storage while `/data` is encrypted -
   keep the zip on USB or sideload it.
