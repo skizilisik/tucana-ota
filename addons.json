@@ -10,9 +10,9 @@
   {
    "id": "dtbo-charge",
    "name": "Charging fix (dtbo)",
-   "name_tr": "Şarj düzeltmesi (dtbo)",
+   "name_tr": "┼Şarj d├╝zeltmesi (dtbo)",
    "desc": "Raises the battery charge current limit (mi,fcc-batt-unverify-ua 2A -> 4.5A). Reboot required.",
-   "desc_tr": "Pil şarj akım sınırını yükseltir (mi,fcc-batt-unverify-ua 2A -> 4,5A). Yeniden başlatma gerekir.",
+   "desc_tr": "Pil ┼şarj ak─▒m s─▒n─▒r─▒n─▒ y├╝kseltir (mi,fcc-batt-unverify-ua 2A -> 4,5A). Yeniden ba┼şlatma gerekir.",
    "version": "4.5A",
    "version_tr": "4,5A",
    "target": "dtbo",
@@ -31,9 +31,9 @@
   {
    "id": "tucana_charge_stop",
    "name": "Charging protection",
-   "name_tr": "Şarj koruması",
+   "name_tr": "┼Şarj korumas─▒",
    "desc": "Stops charging at 100% (prevents the repeated full notification and constant trickle charge). Installs as an APatch module - reboot required.",
-   "desc_tr": "Pil %100'de şarjı keser (tekrarlayan dolu bildirimini ve sürekli damla şarjı önler). APatch modülü olarak kurulur - yeniden başlatma gerekir.",
+   "desc_tr": "Pil %100'de ┼şarj─▒ keser (tekrarlayan dolu bildirimini ve s├╝rekli damla ┼şarj─▒ ├Ânler). APatch mod├╝l├╝ olarak kurulur - yeniden ba┼şlatma gerekir.",
    "version": "1.1",
    "type": "module",
    "target": "module",
@@ -46,7 +46,7 @@
    "name": "APatch Manager 11307",
    "name_tr": "APatch Manager 11307",
    "desc": "Updates the APatch manager app to 11307 (official APatch release).",
-   "desc_tr": "APatch yönetici uygulamasını 11307'ye günceller (resmi APatch sürümü).",
+   "desc_tr": "APatch y├Ânetici uygulamas─▒n─▒ 11307'ye g├╝nceller (resmi APatch s├╝r├╝m├╝).",
    "version": "11307",
    "type": "apk",
    "pkg": "me.bmax.apatch",
@@ -61,12 +61,25 @@
    "name": "KernelPatch 0.14.0 (boot)",
    "name_tr": "KernelPatch 0.14.0 (boot)",
    "desc": "Writes a pre-patched boot image (KernelPatch 0.14.0). Reboot required. Do not interrupt - a failed boot write can prevent booting (recover with fastboot).",
-   "desc_tr": "Önceden yamalanmış boot imajını yazar (KernelPatch 0.14.0). Yeniden başlatma gerekir. Kesintiye uğratma - başarısız yazma açılışı engelleyebilir (fastboot ile kurtarılır).",
+   "desc_tr": "├ûnceden yamalanm─▒┼ş boot imaj─▒n─▒ yazar (KernelPatch 0.14.0). Yeniden ba┼şlatma gerekir. Kesintiye u─şratma - ba┼şar─▒s─▒z yazma a├ğ─▒l─▒┼ş─▒ engelleyebilir (fastboot ile kurtar─▒l─▒r).",
    "version": "0.14.0",
    "target": "boot",
    "size": 134217728,
    "sha256": "0bed485ad6afb25b915b67c15f265e303526e4eaa2e2c4adfd7d3427698008d1",
    "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/boot_kernelpatch_0140.img"
+  },
+  {
+   "id": "bt_a2dp_sw",
+   "name": "Bluetooth A2DP media audio fix",
+   "name_tr": "Bluetooth A2DP medya sesi d?zeltmesi",
+   "desc": "Fixes missing media/music audio over Bluetooth (calls work but A2DP media fails). Adds a software A2DP path and disables offload. Installs as an APatch module - reboot required.",
+   "desc_tr": "Bluetooth ?zerinden medya/m?zik sesi gelmemesini d?zeltir (arama sesi ?al???r ama A2DP medya gelmez). Yaz?l?msal A2DP yolu ekler ve offload'u kapat?r. APatch mod?l? olarak kurulur - yeniden ba?latma gerekir.",
+   "version": "1.0",
+   "type": "module",
+   "target": "module",
+   "size": 2069,
+   "sha256": "911ba35cca4212bb3cdd36656bb1d541051a6c84aa2a6e6ba6ac74d92847ead5",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/bt_a2dp_sw.zip"
   }
  ]
 }
