@@ -80,6 +80,19 @@
    "size": 2069,
    "sha256": "911ba35cca4212bb3cdd36656bb1d541051a6c84aa2a6e6ba6ac74d92847ead5",
    "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/bt_a2dp_sw.zip"
+  },
+  {
+   "id": "cne_read_phone_state",
+   "name": "Fix .qtidataservices crash loop (high CPU)",
+   "name_tr": ".qtidataservices crash d?ng?s? d?zeltmesi (y?ksek CPU)",
+   "desc": "Grants READ_PHONE_STATE to com.qualcomm.qti.cne to stop the .qtidataservices crash loop that keeps CPU usage high. Installs as an APatch module - reboot required. Thanks to Farzad Shahparast (XDA).",
+   "desc_tr": "CPU kullan?m?n? y?ksek tutan .qtidataservices crash d?ng?s?n? durdurmak i?in com.qualcomm.qti.cne paketine READ_PHONE_STATE izni verir. APatch mod?l? olarak kurulur - yeniden ba?latma gerekir. Te?ekk?rler: Farzad Shahparast (XDA).",
+   "version": "1.0",
+   "type": "module",
+   "target": "module",
+   "size": 1043,
+   "sha256": "525c0cc18edf7fee72882582c8011870e8a38bbdb12b3b4f01c68f1fbb249d47",
+   "url": "https://github.com/skizilisik/tucana-ota/releases/download/XMF4XXXS1AZK9-G16/cne_read_phone_state_fix.zip"
   }
  ]
 }
